@@ -19,8 +19,8 @@ export function watchCompanionAlerts(uid: string, onAlert: (a: CompanionAlert) =
   return onSnapshot(col, (snap) => {
     for (const change of snap.docChanges()) {
       if (change.type !== 'added') continue;
-      const d = change.doc.data() as CompanionAlert;
-      if (!d || d['deleted'] === true || notified.has(d.id)) continue;
+      const d = change.doc.data() as CompanionAlert & { deleted?: boolean };
+      if (!d || d.deleted === true || notified.has(d.id)) continue;
       if (typeof d.createdAt === 'number' && d.createdAt < startedAt - 5_000) continue;
       // Closed-set only; never render unknown fields that might hold PII.
       if (!['nano', 'cloud', 'local'].includes(d.source)) continue;

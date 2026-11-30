@@ -68,8 +68,24 @@ function header(): string {
 }
 
 function tabs(): string {
-  const t: [typeof tab, string][] = [['check', 'Check'], ['receipts', 'Receipts'], ['lists', 'Block / trust'], ['subs', 'Subscriptions'], ['settings', 'Settings']];
-  return `<nav class="tabs" role="tablist">${t.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</nav>`;
+  const t: [typeof tab, string][] = [['check', 'Activity'], ['receipts', 'Receipts'], ['lists', 'Block'], ['subs', 'Subscriptions'], ['settings', 'Settings']];
+  return `<nav class="tabs" role="tablist" aria-label="Main sections">${t.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</nav>`;
+}
+
+function overview(): HTMLElement {
+  return h(`<section class="card overview" aria-labelledby="what-it-does">
+    <h2 id="what-it-does">What it does</h2>
+    <p>Call Guardian checks a pasted text, number or link for scams and subscription traps. It uses the same typed methods, receipts and lists as the Android app.</p>
+    <h2 id="how-it-works">How it works</h2>
+    <p>Rules run first, then Gemini Nano in this browser. If Nano isn't available, it falls back to cloud Gemini. You confirm every action. Sign in to sync receipts, block lists and settings with your phone.</p>
+    <nav class="section-index" aria-label="Jump to a section">
+      <button type="button" data-tab="check"><strong>Activity</strong><span>Paste a text, number or link and get a verdict.</span></button>
+      <button type="button" data-tab="lists"><strong>Block</strong><span>Block, trust or mute a sender, synced to your phone.</span></button>
+      <button type="button" data-tab="receipts"><strong>Receipts</strong><span>Every typed method that ran, and what it decided.</span></button>
+      <button type="button" data-tab="subs"><strong>Subscriptions</strong><span>Opt-out keywords and manage-subscription links.</span></button>
+      <button type="button" data-tab="settings"><strong>Settings</strong><span>Sync, on-device only, and the Jev second opinion.</span></button>
+    </nav>
+  </section>`);
 }
 
 async function render() {
@@ -82,7 +98,8 @@ async function render() {
 
 async function checkView(): Promise<HTMLElement> {
   const root = h('<div></div>');
-  root.append(h(`<section class="card"><h2>check a text, number or link</h2>
+  root.append(overview());
+  root.append(h(`<section class="card"><h2>activity — check a text, number or link</h2>
     <div class="row"><label for="txt">Paste it here</label><textarea id="txt" rows="5" placeholder="Paste a text message, a phone number, or a link…"></textarea></div>
     <div class="row"><label for="sender">Sender number (optional)</label><input type="text" id="sender" placeholder="+1 415 555 0100" /></div>
     <div class="flex"><button class="btn primary" id="go" ${busy ? 'disabled' : ''}>${busy ? esc(busy) : 'Analyze'}</button><span class="muted">Runs rules first, then Gemini Nano in Chrome; falls back to cloud Gemini.</span></div>
@@ -147,7 +164,7 @@ async function receiptsView(): Promise<HTMLElement> {
 
 async function listsView(): Promise<HTMLElement> {
   const rules = (await store.all('senders')).sort((a, b) => b.updatedAt - a.updatedAt);
-  const root = h(`<section class="card"><h2>block / trust / mute lists (${rules.length})</h2><p class="muted">Shared with your phone through sync.</p></section>`);
+  const root = h(`<section class="card"><h2>block, trust and mute lists (${rules.length})</h2><p class="muted">Shared with your phone through sync.</p></section>`);
   for (const r of rules) {
     root.append(h(`<div class="list-row"><span><span class="tag">${esc(r.list)}</span> ${esc(r.number)} <span class="muted">${esc(r.scope)} · from ${esc(r.origin)}</span></span><button class="btn" data-rm="${esc(r.key)}">Remove</button></div>`));
   }
