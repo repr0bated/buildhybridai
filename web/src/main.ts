@@ -92,7 +92,7 @@ async function render() {
   const body = tab === 'check' ? await checkView() : tab === 'receipts' ? await receiptsView() : tab === 'lists' ? await listsView() : tab === 'subs' ? await subsView() : await settingsView();
   app.innerHTML = header() + (authError ? `<div class="notice">${esc(authError)}</div>` : '') + tabs();
   app.append(body);
-  app.append(h(`<footer>Call Guardian for the web · personal project of Jeremy Hobson · Apache-2.0 · hybrid AI via Firebase AI Logic · types, validation and forms generated from the JSON Schema registry (${registry.methods.length} methods).</footer>`));
+  app.append(h(`<footer>Call Guardian for the web · personal project of Jeremy Hobson · Apache-2.0 · <a href="/privacy">Privacy</a> · <a href="/about">About</a> · hybrid AI via Firebase AI Logic · types, validation and forms generated from the JSON Schema registry (${registry.methods.length} methods).</footer>`));
   wire();
 }
 
