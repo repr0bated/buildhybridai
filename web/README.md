@@ -39,5 +39,5 @@ npm run build && npx firebase-tools deploy --only hosting,firestore:rules --proj
 
 * Firebase web config (`src/firebase-config.json`) is public by design. App Check (reCAPTCHA Enterprise) is attached but not enforced.
 * "Private" items are blurred until you press *Reveal private items*. On the web this is a simple reveal (no biometrics); the phone gates private items with the device lock.
-* JetBrains Mono (SIL OFL 1.1) is self-hosted from `public/fonts` (license in `public/fonts/OFL.txt`).
+* IBM Plex Sans and IBM Plex Mono (SIL OFL 1.1, copyright IBM Corp.) are bundled from `@fontsource` (license in `public/fonts/OFL.txt`).
 * Personal project of Jeremy Hobson, Apache-2.0.
