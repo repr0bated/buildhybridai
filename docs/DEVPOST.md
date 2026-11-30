@@ -9,7 +9,7 @@ Scam texts about tolls, packages, and "is this still your number?" hit everyone,
 
 ## What it does
 * Screens every incoming **SMS** and **call**. Rules run in microseconds, then **Gemma 4 (Gemini Nano 4) on-device via Firebase AI Logic** reads the message privately. It works in airplane mode.
-* When you want more, **Explain with Gemini** sends a *redacted* copy to cloud Gemini through the same Firebase AI Logic SDK, protected by App Check. You get the tactics being used and exactly what to do next.
+* When you want more, **Explain with Gemini** sends a *redacted* copy to cloud Gemini through the same Firebase AI Logic SDK, protected by App Check. You get the tactics being used and exactly what to do next. Cloud Gemini only runs when you tap Explain with Gemini; it is never used automatically.
 * **Typed methods instead of free-form AI actions.** The model can only propose one method from a versioned registry: `guardian.call.block@v1`, `guardian.call.allow@v1`, `guardian.call.reject@v1`, `guardian.sms.quarantine@v1`, `guardian.report.scam@v1`, `guardian.contact.save@v1`, or `guardian.cloud.explain@v1`.
   * Each method has input and output JSON Schemas, a capability, and a device|cloud execution policy.
   * Proposals are validated against the schema and a capability policy before anything runs. The policy never blocks contacts, falls back from block to quarantine when confidence is low, and only offers cloud suggestions.
