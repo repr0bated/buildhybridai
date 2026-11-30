@@ -58,4 +58,6 @@ All of the following run on the Spark (free) plan for the `callguardian-hybrid` 
 ## Built during the submission period
 The pre-existing repo was a lookup-only screening app that didn't build. All of the hybrid AI, the typed-method registry, receipts, the schema renderer, the new UI and the fixes landed on the `buildhybridai` branch in November 2026. See README → *What was built during the submission period*.
 
-**Links:** https://github.com/repr0bated/buildhybridai · Apache-2.0 · by Jeremy Hobson
+**Try it:** https://callguardian-hybrid.web.app
+
+**Links:** https://github.com/repr0bated/buildhybridai · live web app https://callguardian-hybrid.web.app · Apache-2.0 · by Jeremy Hobson
