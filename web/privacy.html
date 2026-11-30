@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Privacy · Call Guardian</title>
+  <meta name="description" content="How the Call Guardian web app treats text you paste, optional Google sign-in sync, and cloud explanation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23FAFAF8'/%3E%3Cpath d='M16 5l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V9z' fill='none' stroke='%232563EB' stroke-width='2'/%3E%3C/svg%3E" />
+  <script type="module" src="/src/pages.ts"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <h1><a href="/"><span class="cur">▍</span>call guardian</a><small>web</small></h1>
+    </header>
+
+    <section class="card prose">
+      <h2>Privacy</h2>
+      <p class="lede">Call Guardian is a personal project by Jeremy Hobson. This page describes how the web app treats text you paste, as the software works today. It is not a legal contract or a company privacy policy, and it does not make claims about a particular legal result.</p>
+
+      <h2>What stays in this browser</h2>
+      <p>When you paste a text, number, or link, the first pass is local rules in this browser. If Gemini Nano is available in Chrome, the on-device model can also read the text here, without a network call.</p>
+      <p>Message text stays in this browser unless you ask for a deeper cloud explanation, turn on sync of message content after signing in, or — only if you switch it on — send a redacted copy to the optional Jev second opinion.</p>
+
+      <h2>Cloud explanation</h2>
+      <p>A deeper explanation uses cloud Gemini through Firebase AI Logic. The web app redacts the text before that request leaves the browser, and you confirm the action. This matches the project README: a redacted copy goes to the cloud, and only after you choose it.</p>
+      <p>If you turn on <strong>On-device only</strong> in Settings, the web app will not use cloud Gemini for the verdict. If Nano is not ready, the check fails instead of falling back.</p>
+
+      <h2>Optional Google sign-in and sync</h2>
+      <p>Sign-in with Google is optional. It is there so this web app can stay in step with the Android app. When you sign in, receipts, verdicts, block/trust/mute lists, subscriptions, private flags, and settings can be stored under your own Firebase Auth account in Cloud Firestore. Only that signed-in account can read or write them.</p>
+      <p>Message content is not synced unless you switch on <strong>Sync message content</strong> in Settings. That setting is off by default. While it is off, message text, redacted text, and model-written reasons are not written to the cloud. Turning it off deletes previously synced content documents from your account. Copies that already live in this browser stay here until you delete local data.</p>
+
+      <h2>Optional Jev second opinion</h2>
+      <p>The default judge is Firebase AI Logic (Gemini Nano in Chrome, then cloud Gemini). Jev is off by default. If you enable it, a redacted copy of the text is sent to TypeSafe Jev through a Cloudflare Worker. The TypeSafe key is not stored in this app.</p>
+
+      <h2>Local data</h2>
+      <p>Receipts, lists, and settings can also be stored in this browser (IndexedDB). Settings can export receipts as JSON or delete local data. Deleting local data does not delete synced data in your account.</p>
+
+      <h2>Source</h2>
+      <p>The source and a fuller description of the product are in the public repository: <a href="https://github.com/repr0bated/buildhybridai">github.com/repr0bated/buildhybridai</a>. Licensed Apache-2.0.</p>
+    </section>
+
+    <footer>Call Guardian for the web · personal project of Jeremy Hobson · Apache-2.0 · <a href="/privacy">Privacy</a> · <a href="/about">About</a></footer>
+  </div>
+</body>
+</html>
